@@ -1,0 +1,21 @@
+{
+  "title": "Publications",
+  "people": [
+    {
+      "name": "Lucas Visscher",
+      "orcid": "0000-0002-7748-6243",
+      "openalex_since": 1900
+    },
+    {
+      "name": "Arno Förster",
+      "orcid": "0000-0002-0957-4081",
+      "openalex_since": 2019
+    }
+  ],
+  "types": ["article", "review", "letter", "book-chapter", "book", "data-paper"],
+  "exclude_source_types": ["repository"],
+  "first_year": null,
+  "exclude_dois": [],
+  "exclude_title_words": ["corrigendum", "correction to", "erratum", "reply to comment", "comment on"],
+  "extra_dois": []
+}
