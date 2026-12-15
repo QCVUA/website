@@ -17,5 +17,6 @@
   "first_year": null,
   "exclude_dois": [],
   "exclude_title_words": ["corrigendum", "correction to", "erratum", "reply to comment", "comment on"],
-  "extra_dois": []
+  "extra_dois": [],
+  "name_fixes": {}
 }

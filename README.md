@@ -15,7 +15,9 @@ Preprints, datasets, supporting information, errata and replies are left out.
 To change what is included, edit `data/config.json`:
 - `exclude_dois`: papers to hide;
 - `extra_dois`: papers to add by hand;
-- `types`: which kinds of work to include.
+- `types`: which kinds of work to include;
+- `name_fixes`: corrected author names, e.g. `{"Wrong Name": "Right Name"}`.
+  Group members (`people`) are always shown under their configured name.
 
 Build the page:
 

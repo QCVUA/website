@@ -155,7 +155,17 @@ def keep(works, cfg):
     return kept
 
 
+def author_name(a, by_orcid, fixes):
+    """Group members by their configured name (OpenAlex sometimes swaps first
+    and last name on duplicate author records); others via `name_fixes`."""
+    orcid = (a["author"].get("orcid") or "").rsplit("/", 1)[-1]
+    name = by_orcid.get(orcid) or a["author"]["display_name"]
+    return fixes.get(name, name)
+
+
 def render(works, cfg):
+    by_orcid = {p["orcid"]: p["name"] for p in cfg["people"]}
+    fixes = cfg.get("name_fixes", {})
     by_year = defaultdict(list)
     for w in works:
         by_year[w["publication_year"]].append(w)
@@ -166,7 +176,7 @@ def render(works, cfg):
         for w in sorted(by_year[y], key=lambda w: w.get("publication_date") or "", reverse=True):
             doi = doi_of(w)
             url = f"https://doi.org/{doi}" if doi else w["id"]
-            authors = ", ".join(html.escape(short_name(a["author"]["display_name"]))
+            authors = ", ".join(html.escape(short_name(author_name(a, by_orcid, fixes)))
                                 for a in w["authorships"])
             journal, vol, pages = citation(w)
             ref = f"{html.escape(journal)}, <b>{y}</b>"
